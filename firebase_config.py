@@ -1,13 +1,14 @@
+import os
 import firebase_admin
 from firebase_admin import credentials, db
+from dotenv import load_dotenv
 
-# Firebase Credentials JSON File (Download from Firebase Console)
+load_dotenv()
+
 cred = credentials.Certificate("firebase_credentials.json")
 
-# Initialize Firebase
 firebase_admin.initialize_app(cred, {
-    'databaseURL': 'https://YOUR_PROJECT.firebaseio.com/'
+    "databaseURL": os.environ["FIREBASE_DATABASE_URL"]
 })
 
-# Reference to Database
-firebase_ref = db.reference('/pill_dispenser')
+firebase_ref = db.reference("/pill_dispenser")
